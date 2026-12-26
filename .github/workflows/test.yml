@@ -1,0 +1,36 @@
+name: Payout engine checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 12
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+        env:
+          TEST_PG: postgresql://postgres:test@localhost:5432/postgres
+          TEST_REDIS: redis://localhost:6379/0
+          OMP_NUM_THREADS: '1'
+      - run: docker compose up --build -d
+      - run: curl --retry 20 --retry-delay 2 --retry-connrefused --fail http://127.0.0.1:8000/api/state
+      - if: always()
+        run: docker compose down -v

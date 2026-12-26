@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clearing Desk · Payout operations</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/desk.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M2 11L16 3L30 11L16 19Z" fill="#64e3bd" />
+            <path
+              d="M2 16L16 24L30 16M2 22L16 30L30 22"
+              stroke="#64e3bd"
+              stroke-width="2.7"
+            /></svg
+          >Clearing Desk</strong
+        >
+        <button class="active" id="payouts">Payouts</button
+        ><button id="wallets">Accounts</button> <span id="mode">Simulation</span
+        ><a href="/docs" target="_blank">API docs</a>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <small>TRADING OPERATIONS / USD</small>
+          <h1 id="title">Payout overview</h1>
+        </div>
+        <div class="row">
+          <button class="secondary" id="refresh" aria-label="Refresh data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 4v6h-6M21 10a9 9 0 1 0 0 5"/></svg></button
+          ><button class="primary" id="new">+ New payout</button>
+        </div>
+      </div>
+      <div id="metrics"></div>
+      <div class="layout">
+        <section id="queue">
+          <div class="panel-title">
+            <h2>Transactions</h2>
+            <input
+              type="search"
+              placeholder="Search name or ID"
+              id="search"
+              aria-label="Search name or ID"
+            />
+          </div>
+          <div id="filters"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trader</th>
+                  <th>Amount</th>
+                  <th>Risk / 100</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <footer id="footer"></footer>
+        </section>
+        <section id="details"></section>
+      </div>
+      <section class="scroll" id="balances" hidden></section>
+    </main>
+    <dialog id="modal">
+      <form id="form">
+        <div class="panel-title">
+          <h2 id="modalTitle"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <button class="primary" id="submit">Submit</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
